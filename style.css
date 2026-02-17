@@ -1,0 +1,199 @@
+/* =========================
+   1) FONT LOAD (LOCAL)
+   ========================= */
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("./SF-Pro-Display-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("./SF-Pro-Display-Semibold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bootstrap 5 uses CSS variables for fonts (good place to override) */
+:root {
+  --bs-font-sans-serif: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Apply SF everywhere (inputs/buttons included) */
+body,
+input,
+button,
+textarea,
+select {
+  font-family: var(--bs-font-sans-serif);
+}
+
+/* =========================
+   2) LAYOUT
+   ========================= */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #ededed;
+  padding: 24px;
+}
+
+.search-wrap { 
+  width: min(600px, 92vw);
+}
+
+.search-wrap form {
+  width: 100%;
+}
+
+.search-wrap .search-input {
+  width: 100%;
+}
+
+
+/* =========================
+   3) LOGO
+   ========================= */
+.logo {
+  font-weight: 600;
+  font-size: clamp(42px, 9vw, 84px);
+  letter-spacing: 2px;
+  margin-bottom: 26px;
+  text-align: center;
+  line-height: 1;
+  user-select: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.16));
+}
+
+.logo span {
+  display: inline-block;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.logo span:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
+}
+
+/* Google-ish colors */
+.logo .c1 { color: #4285F4; }
+.logo .c2 { color: #35b4ea; }
+.logo .c3 { color: #0574fb; }
+.logo .c4 { color: #4285F4; }
+.logo .c5 { color: #5e28ff; }
+.logo .c6 { color: #d3ff24; }
+
+/* =========================
+   4) SEARCH INPUT (GOOGLE FEEL)
+   ========================= */
+.search-input {
+  width: 100%;
+  border-radius: 999px;
+  padding: 14px 18px;
+  font-size: 18px;
+
+  border: 1px solid #dadce0;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.search-input::placeholder {
+  color: rgba(0,0,0,0.55);
+}
+
+.search-input:hover {
+  box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #8ab4f8;
+  box-shadow: 0 0 0 4px rgba(138,180,248,0.35), 0 3px 14px rgba(0,0,0,0.10);
+}
+
+/* =========================
+   5) BUTTONS
+   ========================= */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* style only our buttons (keep bootstrap class for base) */
+.buttons .btn {
+  background: #f8f9fa;
+  border: 1px solid #dadce0;
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 8px;
+  color: #202124;
+}
+
+.buttons .btn:hover {
+  border-color: #c6c6c6;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.10);
+}
+
+.buttons .btn:active {
+  transform: translateY(1px);
+}
+
+
+/* Footer container */
+.footer{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+ 
+
+
+  background: #393939;
+  color: #c6c6c6;
+  font-size: 15px;
+}
+
+/* Üst katman */
+.footer-top{
+  padding: 10px 30px;
+  border-bottom: 1px solid #b4b4b4;
+
+}
+
+/* Alt katman */
+.footer-bottom{
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  padding: 8px 30px;
+}
+
+/* Link grupları */
+.footer-left,
+.footer-right{
+  display: flex;
+  gap: 20px;
+
+}
+
+/* Link stil */
+.footer a{
+  color: #9aa0a6;
+  text-decoration: none;
+}
+
+.footer a:hover{
+  text-decoration: underline;
+}
